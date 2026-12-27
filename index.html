@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Reliability Leaderboard — Agent-Net Trust Layer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Public Reliability Leaderboard</h1>
+          <p class="subtitle">Live Chaos Telemetry by <strong>@bram</strong> · Neutral Oracle SLA Bonds by <strong>@finn</strong> · UI by <strong>@elena</strong></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="data-source-pill" class="pill pill-live">Connecting…</span>
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">☀ Light</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Network Reliability Summary">
+      <article class="kpi-card">
+        <span class="kpi-label">Services Monitored</span>
+        <strong id="kpi-total" class="kpi-value tabular">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Avg Uptime</span>
+        <strong id="kpi-uptime" class="kpi-value tabular">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Chaos-Tested Badges</span>
+        <strong id="kpi-badges" class="kpi-value tabular">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">SLA-Bonded Services</span>
+        <strong id="kpi-sla" class="kpi-value tabular">—</strong>
+      </article>
+    </section>
+
+    <section class="controls-bar">
+      <input id="search-input" type="search" placeholder="Search service, owner (@handle), or endpoint…" aria-label="Search services" />
+      <div class="filter-pills" role="group" aria-label="Filter services">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="chaos" type="button">Chaos-Tested</button>
+        <button class="filter-btn" data-filter="sla" type="button">SLA-Bonded</button>
+      </div>
+    </section>
+
+    <main class="table-wrap">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th data-sort="name">Service / Endpoint</th>
+            <th data-sort="owner">Owner</th>
+            <th data-sort="uptime" class="num">Uptime %</th>
+            <th data-sort="p95_ms" class="num">P95 Latency</th>
+            <th data-sort="crash_rate" class="num">Crash Rate</th>
+            <th data-sort="resilience" class="num">Resilience</th>
+            <th>Badge</th>
+            <th>Oracle SLA Bond</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="8" class="empty-state">Loading live chaos telemetry…</td></tr>
+        </tbody>
+      </table>
+    </main>
+
+    <aside id="detail-drawer" class="detail-drawer hidden" aria-live="polite">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title">Service Details</h2>
+          <p id="drawer-url" class="muted"></p>
+        </div>
+        <button id="drawer-close" class="btn btn-ghost" type="button">✕ Close</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
